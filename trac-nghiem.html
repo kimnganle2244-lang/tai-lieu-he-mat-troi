@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trắc nghiệm Hệ Mặt Trời</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#06101f,#102d4e);color:#eef6ff;line-height:1.65}.wrap{max-width:850px;margin:35px auto;padding:18px}.top,.question,.result{background:#10233d;border:1px solid #294361;border-radius:18px;padding:22px;margin:18px 0}.top h1{color:#ffd27a;margin-top:0}.muted{color:#b8c9dc}a{color:#ffd27a;text-decoration:none}.question h3{margin-top:0}.option{display:block;background:#0a1a2e;border:1px solid #35516f;border-radius:10px;padding:11px 14px;margin:9px 0;cursor:pointer}.option:hover{border-color:#ffd27a}.option input{margin-right:9px}button{border:0;border-radius:25px;padding:12px 20px;margin:8px 8px 0 0;font-weight:bold;cursor:pointer;background:#ffd27a;color:#172238}button.secondary{background:#294361;color:white}.feedback{margin-top:10px;font-weight:bold}.correct{color:#8ee6b0}.wrong{color:#ffadad}.result{display:none}.bar{height:8px;background:#294361;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#ffd27a}
+</style></head><body><main class="wrap">
+<section class="top"><p class="muted">BÀI KIỂM TRA KIẾN THỨC</p><h1>Trắc nghiệm Hệ Mặt Trời</h1><p>Chọn một đáp án đúng cho mỗi câu. Sau khi nộp bài, hệ thống sẽ tự chấm điểm và hiển thị lời giải.</p><div class="bar"><span id="progress"></span></div><p id="count" class="muted">Đã trả lời 0/15 câu</p><a href="index.html">← Quay lại tài liệu</a></section>
+<form id="quiz"></form><section class="top"><button type="button" id="submit">Nộp bài và xem kết quả</button><button type="button" class="secondary" id="reset">Làm lại</button></section><section class="result" id="result"></section>
+</main>
+<script>
+const questions=[
+["Hệ Mặt Trời có thiên thể nào ở trung tâm?",["Trái Đất","Mặt Trời","Sao Mộc","Mặt Trăng"],1,"Mặt Trời là ngôi sao ở trung tâm Hệ Mặt Trời."],
+["Có bao nhiêu hành tinh được công nhận trong Hệ Mặt Trời?",["7","8","9","10"],1,"Hệ Mặt Trời có tám hành tinh."],
+["Hành tinh nào gần Mặt Trời nhất?",["Sao Kim","Sao Hỏa","Sao Thủy","Trái Đất"],2,"Sao Thủy là hành tinh gần Mặt Trời nhất."],
+["Hành tinh nào lớn nhất trong Hệ Mặt Trời?",["Sao Thổ","Sao Mộc","Sao Hải Vương","Trái Đất"],1,"Sao Mộc là hành tinh lớn nhất."],
+["Hành tinh nào nóng nhất?",["Sao Thủy","Sao Kim","Sao Hỏa","Sao Mộc"],1,"Sao Kim nóng nhất do hiệu ứng nhà kính rất mạnh trong khí quyển dày."],
+["Hành tinh nào thường được gọi là hành tinh Đỏ?",["Sao Hỏa","Sao Kim","Sao Thổ","Sao Thiên Vương"],0,"Sao Hỏa có màu đỏ đặc trưng."],
+["Hành tinh nào nổi bật với hệ vành đai rộng?",["Sao Thủy","Trái Đất","Sao Thổ","Sao Kim"],2,"Sao Thổ nổi bật với hệ vành đai dễ nhận biết."],
+["Hành tinh xa Mặt Trời nhất trong tám hành tinh là gì?",["Sao Thiên Vương","Sao Hải Vương","Sao Thổ","Sao Mộc"],1,"Sao Hải Vương là hành tinh thứ tám và xa Mặt Trời nhất."],
+["Bốn hành tinh đất đá là nhóm nào?",["Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa","Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương","Sao Kim, Sao Hỏa, Sao Mộc, Sao Thổ","Trái Đất, Sao Mộc, Sao Thổ, Sao Hải Vương"],0,"Bốn hành tinh trong cùng đều có bề mặt rắn chủ yếu từ đá và kim loại."],
+["Vành đai tiểu hành tinh chính nằm giữa quỹ đạo của hai hành tinh nào?",["Trái Đất và Sao Hỏa","Sao Hỏa và Sao Mộc","Sao Mộc và Sao Thổ","Sao Thổ và Sao Thiên Vương"],1,"Vành đai tiểu hành tinh chính nằm giữa Sao Hỏa và Sao Mộc."],
+["Vệ tinh tự nhiên là thiên thể như thế nào?",["Quay quanh một hành tinh","Luôn phát sáng như ngôi sao","Chỉ tồn tại ngoài Hệ Mặt Trời","Luôn lớn hơn hành tinh"],0,"Vệ tinh tự nhiên chuyển động quanh hành tinh hoặc một số thiên thể khác."],
+["Vì sao Pluto được xếp vào nhóm hành tinh lùn?",["Không quay quanh Mặt Trời","Không có dạng gần hình cầu","Chưa làm sạch vùng lân cận quỹ đạo","Là vệ tinh của Sao Hải Vương"],2,"Pluto quay quanh Mặt Trời và gần hình cầu nhưng chưa làm sạch vùng lân cận quỹ đạo."],
+["Sao chổi thường chứa những vật chất nào?",["Chỉ có kim loại","Băng, bụi và đá","Chỉ có khí nóng","Chỉ có nước lỏng"],1,"Sao chổi là vật thể chứa băng, bụi và đá."],
+["Hành tinh nào có trục quay nghiêng rất lớn, thường được mô tả là quay gần như nằm nghiêng?",["Sao Thiên Vương","Sao Kim","Sao Hỏa","Sao Thủy"],0,"Trục quay của Sao Thiên Vương nghiêng rất lớn so với mặt phẳng quỹ đạo."],
+["Nhận định nào đúng về hình minh họa Hệ Mặt Trời?",["Luôn đúng tỉ lệ khoảng cách","Luôn đúng tỉ lệ kích thước","Thường không thể hiện đúng tỉ lệ kích thước và khoảng cách","Các hành tinh có kích thước bằng nhau"],2,"Sơ đồ thường được giản lược để dễ quan sát nên không đúng tỉ lệ thực tế."]
+];
+const form=document.getElementById('quiz');
+questions.forEach((q,i)=>{const box=document.createElement('section');box.className='question';box.innerHTML=`<h3>Câu ${i+1}. ${q[0]}</h3>`+q[1].map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join('')+`<div class="feedback" id="f${i}"></div>`;form.appendChild(box)});
+function update(){let n=questions.filter((q,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById('count').textContent=`Đã trả lời ${n}/${questions.length} câu`;document.getElementById('progress').style.width=(n/questions.length*100)+'%'}
+form.addEventListener('change',update);
+document.getElementById('submit').onclick=()=>{let score=0,unanswered=[];questions.forEach((q,i)=>{let chosen=document.querySelector(`input[name=q${i}]:checked`);let f=document.getElementById('f'+i);if(!chosen){unanswered.push(i+1);f.textContent='Bạn chưa chọn đáp án. '+q[3];f.className='feedback wrong';return}if(+chosen.value===q[2]){score++;f.textContent='Chính xác! '+q[3];f.className='feedback correct'}else{f.textContent='Chưa đúng. Đáp án: '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'. '+q[3];f.className='feedback wrong'}});let pct=Math.round(score/questions.length*100);let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h2>Kết quả: ${score}/${questions.length} câu đúng</h2><p style="font-size:1.5rem;color:#ffd27a">${pct}/100 điểm</p><p>${pct>=80?'Rất tốt! Bạn đã nắm khá vững kiến thức.':pct>=60?'Khá tốt! Hãy xem lại những câu chưa đúng.':'Bạn nên đọc lại tài liệu rồi thử sức thêm nhé.'}</p>${unanswered.length?'<p>Câu chưa trả lời: '+unanswered.join(', ')+'</p>':''}`;r.scrollIntoView({behavior:'smooth'});};
+document.getElementById('reset').onclick=()=>{form.reset();questions.forEach((q,i)=>{let f=document.getElementById('f'+i);f.textContent='';f.className='feedback'});document.getElementById('result').style.display='none';update();window.scrollTo({top:0,behavior:'smooth'})};
+</script></body></html>
